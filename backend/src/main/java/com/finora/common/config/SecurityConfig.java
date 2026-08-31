@@ -44,7 +44,8 @@ public class SecurityConfig {
      * sehingga pattern di sini relatif terhadap /api.
      */
     private static final String[] PUBLIC_PATHS = {
-            "/v1/auth/**",
+            "/v1/auth/register",
+            "/v1/auth/login",
             // Springdoc — hanya aktif di dev profile, tapi whitelist di semua env agar tidak 401
             "/v3/api-docs/**",
             "/swagger-ui/**",
