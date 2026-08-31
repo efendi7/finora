@@ -6,8 +6,6 @@ import com.finora.category.Category;
 import com.finora.category.CategoryRepository;
 import com.finora.common.exception.BusinessRuleException;
 import com.finora.common.exception.InsufficientBalanceException;
-import com.finora.common.exception.ResourceNotFoundException;
-import com.finora.gamification.UserStreak;
 import com.finora.gamification.UserStreakRepository;
 import com.finora.transaction.dto.*;
 import org.junit.jupiter.api.Test;
