@@ -29,4 +29,23 @@ public interface TransactionRepository extends JpaRepository<Transaction, UUID> 
             Pageable pageable);
 
     Optional<Transaction> findByIdAndAccountIdIn(UUID id, List<UUID> accountIds);
+
+    @Query("SELECT COALESCE(SUM(t.amount), 0) FROM Transaction t WHERE t.accountId IN :accountIds " +
+           "AND t.categoryId = :categoryId " +
+           "AND t.type = 'EXPENSE' " +
+           "AND t.transactionDate >= :startDate AND t.transactionDate <= :endDate")
+    java.math.BigDecimal sumExpensesByCategoryAndDateRange(
+            @Param("accountIds") List<UUID> accountIds,
+            @Param("categoryId") UUID categoryId,
+            @Param("startDate") LocalDateTime startDate,
+            @Param("endDate") LocalDateTime endDate);
+
+    @Query("SELECT t.categoryId, COALESCE(SUM(t.amount), 0) FROM Transaction t WHERE t.accountId IN :accountIds " +
+           "AND t.type = 'EXPENSE' " +
+           "AND t.transactionDate >= :startDate AND t.transactionDate <= :endDate " +
+           "GROUP BY t.categoryId")
+    List<Object[]> sumExpensesGroupByCategoryId(
+            @Param("accountIds") List<UUID> accountIds,
+            @Param("startDate") LocalDateTime startDate,
+            @Param("endDate") LocalDateTime endDate);
 }
